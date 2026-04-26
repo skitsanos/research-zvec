@@ -1,0 +1,25 @@
+{
+  "name": "zvec",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "demo:semantic": "bun run src/demo-semantic-search.ts",
+    "demo:persistent": "bun run src/demo-persistent-collection.ts",
+    "demo:filtered": "bun run src/demo-filtered-search.ts",
+    "demo:hnsw": "bun run src/demo-hnsw.ts",
+    "demo:redis": "bun run src/demo-redis-sidecar.ts",
+    "demo:rag": "bun run src/demo-rag.ts",
+    "check": "bunx tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@zvec/zvec": "^0.3.2",
+    "openai": "^6.34.0"
+  }
+}

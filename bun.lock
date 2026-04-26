@@ -1,0 +1,46 @@
+{
+  "lockfileVersion": 1,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "zvec",
+      "dependencies": {
+        "@zvec/zvec": "^0.3.2",
+        "openai": "^6.34.0",
+      },
+      "devDependencies": {
+        "@types/bun": "latest",
+      },
+      "peerDependencies": {
+        "typescript": "^5",
+      },
+    },
+  },
+  "packages": {
+    "@types/bun": ["@types/bun@1.3.13", "", { "dependencies": { "bun-types": "1.3.13" } }, "sha512-9fqXWk5YIHGGnUau9TEi+qdlTYDAnOj+xLCmSTwXfAIqXr2x4tytJb43E9uCvt09zJURKXwAtkoH4nLQfzeTXw=="],
+
+    "@types/node": ["@types/node@25.6.0", "", { "dependencies": { "undici-types": "~7.19.0" } }, "sha512-+qIYRKdNYJwY3vRCZMdJbPLJAtGjQBudzZzdzwQYkEPQd+PJGixUL5QfvCLDaULoLv+RhT3LDkwEfKaAkgSmNQ=="],
+
+    "@zvec/bindings-darwin-arm64": ["@zvec/bindings-darwin-arm64@0.3.2", "", { "os": "darwin", "cpu": "arm64" }, "sha512-r0XE6Ec+A9qK1jcebRXMdNW5trzOgIjBfEY1yvRZSnf7C3RLpexdOfTW5uP+3W20MbiFlQnbv9etCFhkqKynZA=="],
+
+    "@zvec/bindings-linux-arm64": ["@zvec/bindings-linux-arm64@0.3.2", "", { "os": "linux", "cpu": "arm64" }, "sha512-9iDPc8Ff9foSbVZk3Yow39bND0wgYq/oOyHk8H/XubKtwtjlEQvFWfxdnh6Jtwn8dSXDnrHFGdvGVqsExQeCzA=="],
+
+    "@zvec/bindings-linux-x64": ["@zvec/bindings-linux-x64@0.3.2", "", { "os": "linux", "cpu": "x64" }, "sha512-1UAJtSqkJVnLilHO2AVMgccFP9wFX1vtviu0zoODABiJ5yZ49Q+aW8PQEYbu3BaJRHTPBeZncvuVx8jCAuSBtw=="],
+
+    "@zvec/bindings-win32-x64": ["@zvec/bindings-win32-x64@0.3.2", "", { "os": "win32", "cpu": "x64" }, "sha512-unsP44FIr93B9N0H5G0ZAueAN6zDsWm1h8nzF/k5kjXOgUEgbs3LzpyhZJjVxPxh7G0tVu0XEtkdxy70k0QmJA=="],
+
+    "@zvec/zvec": ["@zvec/zvec@0.3.2", "", { "dependencies": { "bindings": "^1.5.0" }, "optionalDependencies": { "@zvec/bindings-darwin-arm64": "0.3.2", "@zvec/bindings-linux-arm64": "0.3.2", "@zvec/bindings-linux-x64": "0.3.2", "@zvec/bindings-win32-x64": "0.3.2" } }, "sha512-Ml+HyrT0jdnMMkfWKqLr/OyEWbbhiEdBMJTehL2M1dZe35QlCE4/kUTO71t9Qz12w8LOQmKPKgAd0av9a1uxcQ=="],
+
+    "bindings": ["bindings@1.5.0", "", { "dependencies": { "file-uri-to-path": "1.0.0" } }, "sha512-p2q/t/mhvuOj/UeLlV6566GD/guowlr0hHxClI0W9m7MWYkL1F0hLo+0Aexs9HSPCtR1SXQ0TD3MMKrXZajbiQ=="],
+
+    "bun-types": ["bun-types@1.3.13", "", { "dependencies": { "@types/node": "*" } }, "sha512-QXKeHLlOLqQX9LgYaHJfzdBaV21T63HhFJnvuRCcjZiaUDpbs5ED1MgxbMra71CsryN/1dAoXuJJJwIv/2drVA=="],
+
+    "file-uri-to-path": ["file-uri-to-path@1.0.0", "", {}, "sha512-0Zt+s3L7Vf1biwWZ29aARiVYLx7iMGnEUl9x33fbB/j3jR81u/O2LbqK+Bm1CDSNDKVtJ/YjwY7TUd5SkeLQLw=="],
+
+    "openai": ["openai@6.34.0", "", { "peerDependencies": { "ws": "^8.18.0", "zod": "^3.25 || ^4.0" }, "optionalPeers": ["ws", "zod"], "bin": { "openai": "bin/cli" } }, "sha512-yEr2jdGf4tVFYG6ohmr3pF6VJuveP0EA/sS8TBx+4Eq5NT10alu5zg2dmxMXMgqpihRDQlFGpRt2XwsGj+Fyxw=="],
+
+    "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+
+    "undici-types": ["undici-types@7.19.2", "", {}, "sha512-qYVnV5OEm2AW8cJMCpdV20CDyaN3g0AjDlOGf1OW4iaDEx8MwdtChUp4zu4H0VP3nDRF/8RKWH+IPp9uW0YGZg=="],
+  }
+}

@@ -1,0 +1,71 @@
+version: "3"
+
+vars:
+  REDIS_CONTAINER: zvec-redis
+  REDIS_IMAGE: redis:7.2
+  REDIS_PORT: 6379
+
+tasks:
+  redis-start:
+    desc: Start dockerized Redis for local demos
+    cmds:
+      - |
+        if docker ps --format '{{"{{.Names}}"}}' | grep -qx '{{.REDIS_CONTAINER}}'; then
+          echo "Redis container '{{.REDIS_CONTAINER}}' is already running."
+        elif docker ps -a --format '{{"{{.Names}}"}}' | grep -qx '{{.REDIS_CONTAINER}}'; then
+          docker start '{{.REDIS_CONTAINER}}'
+        else
+          docker run -d --name '{{.REDIS_CONTAINER}}' -p '{{.REDIS_PORT}}:6379' '{{.REDIS_IMAGE}}'
+        fi
+      - docker ps --filter 'name={{.REDIS_CONTAINER}}'
+
+  redis-stop:
+    desc: Stop and remove the local Redis demo container
+    cmds:
+      - docker rm -f '{{.REDIS_CONTAINER}}' || true
+
+  demo-semantic:
+    desc: Run the basic OpenAI embeddings + Zvec semantic search demo
+    cmds:
+      - bun run demo:semantic
+
+  demo-persistent:
+    desc: Run the persistent Zvec collection demo
+    cmds:
+      - bun run demo:persistent
+
+  demo-filtered:
+    desc: Run the Zvec scalar filtering demo
+    cmds:
+      - bun run demo:filtered
+
+  demo-hnsw:
+    desc: Run the Flat vs HNSW index demo
+    cmds:
+      - bun run demo:hnsw
+
+  demo-redis:
+    desc: Run the Zvec + Redis metadata sidecar demo
+    deps:
+      - redis-start
+    cmds:
+      - bun run demo:redis
+
+  demo-rag:
+    desc: Run the mini RAG demo using Zvec retrieval and OpenAI response generation
+    cmds:
+      - bun run demo:rag
+
+  demo-all:
+    desc: Run all demos except Redis sidecar
+    cmds:
+      - bun run demo:semantic
+      - bun run demo:persistent
+      - bun run demo:filtered
+      - bun run demo:hnsw
+      - bun run demo:rag
+
+  check:
+    desc: Run TypeScript checks
+    cmds:
+      - bun run check
